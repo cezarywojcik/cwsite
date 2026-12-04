@@ -45,3 +45,5 @@ To start the site:
 ```
 node app.js
 ```
+
+To deploy it to a server, see [deploy/README.md](deploy/README.md).
