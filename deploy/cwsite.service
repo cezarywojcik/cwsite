@@ -1,0 +1,27 @@
+[Unit]
+Description=CezaryWojcik.com (Express)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cwsite
+Group=cwsite
+WorkingDirectory=/srv/cwsite
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node app.js
+Restart=on-failure
+RestartSec=5
+
+# The contact form hands mail to postfix's setgid sendmail, which needs
+# privilege changes and a writable /var/spool/postfix, so NoNewPrivileges
+# and ProtectSystem=strict are left off.
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

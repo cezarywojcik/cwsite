@@ -1,0 +1,12 @@
+# TLS settings are Caddy's defaults on purpose: setting `curves` would stop
+# Caddy from offering the post-quantum X25519MLKEM768 key exchange.
+
+cezarywojcik.com {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy 127.0.0.1:3000
+}
+
+www.cezarywojcik.com {
+	redir https://cezarywojcik.com{uri} permanent
+}
